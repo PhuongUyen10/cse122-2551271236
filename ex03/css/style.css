@@ -1,0 +1,115 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    font-family: Arial, sans-serif;
+    background-color: #eef4f5;
+    color: #333;
+    line-height: 1.7;
+}
+
+.trang {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 35px;
+    border-radius: 10px;
+}
+
+.tieu-de {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #dceff2;
+    border-radius: 8px;
+}
+
+.tieu-de__nhan {
+    color: #39818b;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+.tieu-de__chinh {
+    color: #15566b;
+    font-size: 42px;
+    margin: 10px 0;
+}
+
+.tieu-de__phu {
+    color: #607d85;
+    margin: 0;
+}
+
+.bai-viet {
+    padding: 20px 0;
+}
+
+.bai-viet__muc {
+    color: #176477;
+    border-bottom: 2px solid #dceff2;
+    padding-bottom: 8px;
+    margin-top: 25px;
+}
+
+.bai-viet__anh {
+    float: right;
+    width: 40%;
+    margin: 0 0 20px 25px;
+}
+
+.bai-viet__anh img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.bai-viet__anh figcaption {
+    font-size: 12px;
+    color: #777;
+    text-align: center;
+}
+
+.thong-tin {
+    clear: both;
+    background-color: #eef6f7;
+    padding: 20px 40px;
+    border-radius: 8px;
+}
+
+.thong-tin li {
+    margin: 8px 0;
+}
+
+.thong-tin span {
+    font-weight: bold;
+    color: #176477;
+}
+
+.chan-trang {
+    clear: both;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .trang {
+        padding: 20px;
+    }
+
+    .tieu-de__chinh {
+        font-size: 32px;
+    }
+
+    .bai-viet__anh {
+        float: none;
+        width: 100%;
+        margin: 15px 0;
+    }
+}
