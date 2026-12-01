@@ -1,0 +1,95 @@
+* {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #333;
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .page {
+      width: min(760px, calc(100% - 40px));
+      margin: 40px auto;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      color: #1565c0;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 6px;
+      color: #c62828;
+      font-size: 0.72em;
+    }
+
+    figure {
+      margin: 0 0 22px;
+    }
+
+    .banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      color: #c62828;
+      font-size: 14px;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .intro p {
+      margin: 0;
+      text-align: justify;
+    }
+
+    .intro p:first-letter {
+      float: left;
+      padding: 0.1rem 0.35rem 0 0;
+      color: #c62828;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 0.9;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: calc(100% - 32px);
+        margin: 24px auto;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .banner {
+        max-height: 220px;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
