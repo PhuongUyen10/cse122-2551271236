@@ -1,0 +1,128 @@
+:root {
+    --page-background: #f4f1ea;
+    --surface: #ffffff;
+    --text: #173b35;
+    --muted: #64746f;
+    --accent: #b45309;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    background: var(--page-background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+.page-shell {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 48px 0 32px;
+}
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.15;
+}
+
+.intro {
+    max-width: 680px;
+    margin: 14px auto 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.place-card {
+    min-width: 170px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 10px 28px rgb(23 59 53 / 10%);
+    text-align: left;
+}
+
+.place-card img {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+figcaption {
+    padding: 16px 18px 18px;
+}
+
+.place-number {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+h2 {
+    margin: 6px 0 4px;
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+figcaption p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.image-credits {
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.7;
+}
+
+.image-credits p {
+    margin: 0;
+}
+
+.image-credits a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+.image-credits a:hover,
+.image-credits a:focus-visible {
+    color: var(--accent);
+}
+
+@media (max-width: 760px) {
+    .page-shell {
+        padding-top: 32px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
