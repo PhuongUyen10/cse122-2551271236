@@ -1,0 +1,123 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 12px;
+  background: url("../images/Nen.gif") repeat;
+  font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+  color: #222;
+}
+
+.khung-bai {
+  width: 420px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(21, 101, 192, 0.18);
+}
+
+/* Khung tờ lịch */
+.to-lich {
+  padding: 18px 12px;
+  background: #FFFFFF;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.nam {
+  color: #C62828;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.thang {
+  color: #1565C0;
+  font-size: 18px;
+}
+
+.ngay {
+  margin: 4px 0;
+  color: #C62828;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.thu {
+  color: #1565C0;
+  font-size: 18px;
+}
+
+/* Lời chào theo buổi */
+.chao {
+  margin: 16px 0;
+  color: #C62828;
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Biểu mẫu tra cứu */
+#form-lich {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+  justify-content: center;
+  padding: 16px 12px;
+  border: 2px solid #1565C0;
+  border-radius: 8px;
+}
+
+.truong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.truong label {
+  font-size: 15px;
+  color: #333;
+}
+
+.truong input {
+  width: 68px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: center;
+}
+
+.truong input:focus {
+  outline: none;
+  border-color: #1565C0;
+  box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.15);
+}
+
+.nut-in {
+  min-height: 56px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #4D6B79;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.nut-in:hover {
+  background: #3E5A66;
+}
