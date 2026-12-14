@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 20: Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Bộ lọc SVG tạo hiệu ứng gợn sóng (Wave) -->
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute;">
+    <defs>
+      <filter id="song">
+        <feTurbulence
+          type="turbulence"
+          baseFrequency="0.02 0.08"
+          numOctaves="2"
+          result="nhieu"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="nhieu"
+          scale="14"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Khung trưng bày ảnh ở giữa -->
+  <div class="khung-anh">
+    <img id="anh-trung-bay" src="images/hoahong.gif" alt="Hoa hồng" class="fx-gray">
+    <p class="chu-nghe-thuat">Special For You</p>
+  </div>
+
+  <!-- Thanh điều khiển 13 nút hiệu ứng -->
+  <div class="thanh-nut" role="group" aria-label="Bộ lọc hiệu ứng ảnh">
+    <button type="button" class="active" data-effect="fx-gray">Gray</button>
+    <button type="button" data-effect="fx-xray">Xray</button>
+    <button type="button" data-effect="fx-invert">Invert</button>
+    <button type="button" data-effect="fx-fliph">FlipH</button>
+    <button type="button" data-effect="fx-flipv">FlipV</button>
+    <button type="button" data-effect="fx-glow">Glow</button>
+    <button type="button" data-effect="fx-shadow">Shadow</button>
+    <button type="button" data-effect="fx-bold-shadow">Bold Shadow</button>
+    <button type="button" data-effect="fx-drop-shadow">DropShadow</button>
+    <button type="button" data-effect="fx-blur">Blur</button>
+    <button type="button" data-effect="fx-wave">Wave</button>
+    <button type="button" data-effect="fx-mask">Mask</button>
+    <button type="button" data-effect="fx-alpha">Alpha</button>
+  </div>
+
+  <script>
+    const anh = document.getElementById("anh-trung-bay");
+    const cacNut = document.querySelectorAll(".thanh-nut button");
+
+    cacNut.forEach((nut) => {
+      nut.addEventListener("click", () => {
+        cacNut.forEach((btn) => btn.classList.remove("active"));
+        nut.classList.add("active");
+
+        // Áp dụng lớp hiệu ứng tương ứng với nút vừa chọn
+        anh.className = nut.dataset.effect;
+      });
+    });
+  </script>
+</body>
+</html>

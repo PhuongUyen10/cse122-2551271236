@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  background-color: #0d1117;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Khung trưng bày ảnh ở giữa */
+.khung-anh {
+  background-color: #1c2226;
+  border: 1px solid #2b333a;
+  border-radius: 12px;
+  padding: 28px 40px;
+  min-width: 360px;
+  max-width: 520px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.khung-anh img {
+  display: block;
+  max-width: 280px;
+  max-height: 220px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+/* Dòng chữ nghệ thuật "Special For You" ánh kim chuyển sắc */
+.chu-nghe-thuat {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: linear-gradient(
+    90deg,
+    #b8860b 0%,
+    #f5d061 25%,
+    #fff3b0 50%,
+    #d4af37 75%,
+    #9c6f09 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+/* Thanh điều khiển 13 nút hiệu ứng */
+.thanh-nut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 740px;
+}
+
+.thanh-nut button {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #c9d1d9;
+  background-color: #1f262b;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.15s ease;
+}
+
+.thanh-nut button:hover {
+  background-color: #2b343b;
+  border-color: #4b5563;
+  color: #ffffff;
+}
+
+.thanh-nut button:active {
+  transform: scale(0.96);
+}
+
+.thanh-nut button.active {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(13, 110, 253, 0.45);
+}
+
+/* 13 hiệu ứng ảnh bằng CSS3 Filter, Transform & SVG Filter */
+.fx-gray {
+  filter: grayscale(1);
+}
+
+.fx-xray {
+  filter: grayscale(1) invert(1);
+}
+
+.fx-invert {
+  filter: invert(1);
+}
+
+.fx-fliph {
+  transform: scaleX(-1);
+}
+
+.fx-flipv {
+  transform: scaleY(-1);
+}
+
+.fx-glow {
+  filter: drop-shadow(0 0 14px #ffd700) brightness(1.15);
+}
+
+.fx-shadow {
+  filter: drop-shadow(6px 6px 6px rgba(0, 0, 0, 0.85));
+}
+
+.fx-bold-shadow {
+  filter: drop-shadow(8px 8px 0px #000000)
+    drop-shadow(12px 12px 8px rgba(0, 0, 0, 0.9));
+}
+
+.fx-drop-shadow {
+  filter: drop-shadow(10px 10px 0px rgba(245, 208, 97, 0.45));
+}
+
+.fx-blur {
+  filter: blur(4px);
+}
+
+.fx-wave {
+  filter: url(#song);
+}
+
+.fx-mask {
+  filter: sepia(1) hue-rotate(180deg) saturate(4.5) contrast(1.25);
+}
+
+.fx-alpha {
+  filter: opacity(0.35);
+}
