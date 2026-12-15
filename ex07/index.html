@@ -7,39 +7,49 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <article class="khung-trang">
-    <header>Công nghệ dầu gội dưỡng tóc mới</header>
-    <div class="dai-tieu-de">TÓA SÁNG CÙNG DOUBLE RICH</div>
+  <main>
+    <article class="khung-trang" aria-labelledby="tieu-de-chinh">
+      <header class="dau-trang">
+        <h1 id="tieu-de-chinh">Công nghệ dầu gội dưỡng tóc mới</h1>
+        <p class="dai-tieu-de">TỎA SÁNG CÙNG DOUBLE RICH</p>
+      </header>
 
-    <div class="noi-dung">
-      <section class="cot-trai">
-        <section>
-          <h2>Sản phẩm khuyến mãi</h2>
-          <ul>
-            <li>Dầu gội Double Rich mới 200ml, 400ml có tem khuyến mãi.</li>
-          </ul>
-        </section>
+      <div class="noi-dung">
+        <div class="cot-trai">
+          <section aria-labelledby="muc-san-pham">
+            <h2 id="muc-san-pham">Sản phẩm khuyến mãi</h2>
+            <ul>
+              <li>Dầu gội Double Rich mới 200ml, 400ml có tem khuyến mãi.</li>
+            </ul>
+          </section>
 
-        <section>
-          <h2>Đối tượng tham gia</h2>
-          <p>Áp dụng cho tất cả người tiêu dùng cuối cùng mua sản phẩm khuyến mãi.</p>
-          <p>Không áp dụng cho nhân viên, phân phối độc lập và các nhà kinh doanh sản phẩm của công ty.</p>
-        </section>
+          <section aria-labelledby="muc-doi-tuong">
+            <h2 id="muc-doi-tuong">Đối tượng tham gia</h2>
+            <p>Áp dụng cho tất cả người tiêu dùng cuối cùng mua sản phẩm khuyến mãi.</p>
+            <p>Không áp dụng cho nhân viên, phân phối độc lập và các nhà kinh doanh sản phẩm của công ty.</p>
+          </section>
 
-        <aside class="cach-thuc-nhan-qua">
-          <h2>Cách thức nhận quà</h2>
-          <p><strong>Giải khuyến khích:</strong> Giải nhất, giải nhì, giải ba và các giải khuyến khích.</p>
-          <p><strong>Giải đặc biệt, nhất, nhì:</strong> Cắt mã vạch trên tem dầu gội, gửi kèm phiếu trúng thưởng về văn phòng công ty trước 31/07/2005 (theo dấu bưu điện).</p>
-          <p class="thoi-gian">15/06/2005 - 17h ngày 12/08/2005</p>
-        </aside>
-      </section>
+          <aside class="cach-thuc-nhan-qua" aria-labelledby="muc-nhan-qua">
+            <h2 id="muc-nhan-qua">Cách thức nhận quà</h2>
+            <p><strong>Giải khuyến khích:</strong> Giải nhất, giải nhì, giải ba và các giải khuyến khích.</p>
+            <p><strong>Giải đặc biệt, nhất, nhì:</strong> Cắt mã vạch trên tem dầu gội, gửi kèm phiếu trúng thưởng về văn phòng công ty trước 31/07/2005 (theo dấu bưu điện).</p>
+            <p class="thoi-gian">15/06/2005 - 17h ngày 12/08/2005</p>
+          </aside>
+        </div>
 
-      <div class="duong-ke" aria-hidden="true"></div>
+        <div class="duong-ke" aria-hidden="true"></div>
 
-      <section class="cot-phai">
-        <img src="images/DoubleRich.jpg" alt="Dầu gội Double Rich 200ml và 400ml">
-      </section>
-    </div>
-  </article>
+        <figure class="cot-phai" aria-label="Hình ảnh sản phẩm dầu gội Double Rich">
+          <img
+            src="images/DoubleRich.jpg"
+            alt="Dầu gội Double Rich 200ml và 400ml"
+            width="66"
+            height="65"
+            loading="lazy"
+          >
+        </figure>
+      </div>
+    </article>
+  </main>
 </body>
 </html>
