@@ -1,37 +1,71 @@
-* {
+:root {
+  --bg-page: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #fafafa;
+  --text-color: #222222;
+  --brand-red: #c81b2e;
+  --brand-red-dark: #c91432;
+  --banner-bg: #fbe3b8;
+  --border-color: #dddddd;
+  --divider-color: #d7d7d7;
+  --card-shadow: 8px 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #12151a;
+    --surface: #1b2028;
+    --surface-muted: #232a35;
+    --text-color: #e2e8f0;
+    --brand-red: #e54858;
+    --brand-red-dark: #9f1239;
+    --banner-bg: #3b2d1c;
+    --border-color: #334155;
+    --divider-color: #334155;
+    --card-shadow: 8px 12px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
   padding: 32px 16px;
-  color: #222;
-  background: #fff;
+  color: var(--text-color);
+  background-color: var(--bg-page);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .khung-trang {
   width: 860px;
   max-width: 100%;
   margin: 0 auto;
-  background: #fff;
-  box-shadow: 8px 12px 30px rgba(0, 0, 0, 0.15);
+  background-color: var(--surface);
+  box-shadow: var(--card-shadow);
+  border-radius: 6px;
+  overflow: hidden;
 }
 
-header {
+.dau-trang h1 {
+  margin: 0;
   padding: 14px;
-  color: #fff;
-  background: #c81b2e;
+  color: #ffffff;
+  background-color: var(--brand-red);
   font-size: 24px;
   font-weight: 700;
   text-align: center;
 }
 
 .dai-tieu-de {
-  padding: 7px;
-  color: #c81b2e;
-  background: #fbe3b8;
+  margin: 0;
+  padding: 8px;
+  color: var(--brand-red);
+  background-color: var(--banner-bg);
   font-weight: 700;
   text-align: center;
 }
@@ -44,7 +78,7 @@ header {
 
 .cot-trai {
   padding: 16px 20px 22px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .cot-trai section + section {
@@ -53,8 +87,8 @@ header {
 
 h2 {
   margin: 0 0 6px;
-  color: #c81b2e;
-  font-size: 14px;
+  color: var(--brand-red);
+  font-size: 15px;
 }
 
 p {
@@ -69,8 +103,9 @@ ul {
 .cach-thuc-nhan-qua {
   margin-top: 16px;
   padding: 10px 12px;
-  border: 1px solid #ddd;
-  background: #fafafa;
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-muted);
+  border-radius: 4px;
 }
 
 .cach-thuc-nhan-qua p:last-child {
@@ -83,14 +118,15 @@ ul {
 }
 
 .duong-ke {
-  background: #d7d7d7;
+  background-color: var(--divider-color);
 }
 
 .cot-phai {
+  margin: 0;
   display: flex;
   min-width: 0;
   min-height: 350px;
-  background: #c91432;
+  background-color: var(--brand-red-dark);
 }
 
 .cot-phai img {
@@ -105,7 +141,7 @@ ul {
     padding: 16px 10px;
   }
 
-  header {
+  .dau-trang h1 {
     font-size: 20px;
   }
 
