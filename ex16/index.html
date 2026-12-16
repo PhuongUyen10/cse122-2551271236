@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ứng dụng Quản lý danh sách việc cần làm (To-do List) với HTML5, CSS3 và JavaScript thuần.">
+  <title>Bài 16: Ứng dụng Quản lý danh sách việc cần làm (To-do List)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="khung-trang">
+    <article class="ung-dung" aria-labelledby="tieu-de-ung-dung">
+      <header>
+        <h1 id="tieu-de-ung-dung">Danh sách việc cần làm</h1>
+        <p class="mo-ta-phu">Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.</p>
+      </header>
+
+      <form id="form-them-viec" class="thanh-nhap" autocomplete="off">
+        <input
+          type="text"
+          id="o-nhap-viec"
+          class="o-nhap"
+          placeholder="Hoàn thành bài tập Lập trình Web"
+          aria-label="Nhập tên công việc mới"
+          maxlength="160"
+        >
+        <button type="submit" id="nut-them" class="nut-them">Thêm</button>
+      </form>
+
+      <ul id="danh-sach-viec" class="danh-sach-viec" aria-label="Danh sách công việc"></ul>
+
+      <footer id="chan-trang" class="chan-trang" aria-live="polite">
+        Còn 0 việc chưa hoàn thành
+      </footer>
+    </article>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
