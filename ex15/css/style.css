@@ -1,0 +1,241 @@
+/* ===== Thiết lập chung & Biến giao diện ===== */
+:root {
+  --nen-trang-tren: #1e293b;
+  --nen-trang-duoi: #0f172a;
+  --vo-may-tinh: #111827;
+  --man-hinh-nen: #022c22;
+  --man-hinh-chu: #4ade80;
+  --man-hinh-chu-phu: rgba(74, 222, 128, 0.72);
+  --man-hinh-loi: #f87171;
+  --nut-so: #25313f;
+  --nut-phep-tinh: #0d6efd;
+  --nut-xoa: #dc2626;
+  --nut-bang: #16a34a;
+  --chu-nut: #f8fafc;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: var(--font-ui);
+  color: #e2e8f0;
+  background: radial-gradient(circle at top, var(--nen-trang-tren) 0%, var(--nen-trang-duoi) 75%);
+}
+
+.khung-ung-dung {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.tieu-de {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+/* ===== Vỏ máy tính ===== */
+.may-tinh {
+  width: 320px;
+  max-width: 100%;
+  background-color: var(--vo-may-tinh);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== Màn hình hiển thị (.man-hinh) ===== */
+.man-hinh {
+  background-color: var(--man-hinh-nen);
+  color: var(--man-hinh-chu);
+  font-family: var(--font-mono);
+  text-align: right;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  min-height: 94px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  border: 1px solid rgba(74, 222, 128, 0.16);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.phep-tinh {
+  min-height: 22px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--man-hinh-chu-phu);
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.phep-tinh::-webkit-scrollbar,
+.ket-qua::-webkit-scrollbar {
+  display: none;
+}
+
+.ket-qua {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--man-hinh-chu);
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  transition: opacity 0.15s ease, color 0.15s ease, font-size 0.12s ease;
+}
+
+.ket-qua.tam-tinh {
+  opacity: 0.8;
+}
+
+.ket-qua.chu-vua {
+  font-size: 26px;
+}
+
+.ket-qua.chu-nho {
+  font-size: 20px;
+}
+
+.ket-qua.loi {
+  font-size: 18px;
+  color: var(--man-hinh-loi);
+}
+
+/* ===== Bàn phím lưới 4 cột × 5 hàng ===== */
+.ban-phim {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nut {
+  height: 54px;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--chu-nut);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 3px 0 rgba(0, 0, 0, 0.38);
+  transition:
+    transform 0.08s ease,
+    filter 0.12s ease,
+    box-shadow 0.08s ease;
+}
+
+.nut:hover {
+  filter: brightness(1.12);
+}
+
+.nut:active,
+.nut.dang-nhan {
+  transform: translateY(2px);
+  filter: brightness(0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 0 rgba(0, 0, 0, 0.38);
+}
+
+.nut:focus-visible {
+  outline: 2px solid var(--man-hinh-chu);
+  outline-offset: 2px;
+}
+
+/* Các nhóm nút theo bảng thông số thiết kế */
+.nut-so {
+  background-color: var(--nut-so);
+}
+
+.nut-khong {
+  grid-column: span 2;
+}
+
+.nut-phep-tinh {
+  background-color: var(--nut-phep-tinh);
+}
+
+.nut-xoa {
+  background-color: var(--nut-xoa);
+}
+
+.nut-bang {
+  background-color: var(--nut-bang);
+}
+
+/* ===== Ghi chú phím tắt ===== */
+.goi-y-phim {
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.goi-y-phim code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background-color: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+}
+
+/* Hiệu ứng rung nhẹ khi nhập sai */
+@keyframes rung-loi {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.man-hinh.rung {
+  animation: rung-loi 0.25s ease;
+}
+
+@media (max-width: 350px) {
+  .may-tinh {
+    padding: 14px;
+  }
+
+  .nut {
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .ban-phim {
+    gap: 8px;
+  }
+}

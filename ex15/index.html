@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ứng dụng Máy tính bỏ túi đơn giản (Calculator) với HTML5, CSS Grid và JavaScript tính toán biểu thức toán học an toàn.">
+  <title>Bài 15: Ứng dụng Máy tính bỏ túi đơn giản (Calculator)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="khung-ung-dung">
+    <h1 class="tieu-de">Máy tính bỏ túi</h1>
+
+    <div class="may-tinh" role="application" aria-label="Máy tính bỏ túi">
+      <section class="man-hinh" aria-label="Màn hình hiển thị kết quả" aria-live="polite">
+        <div id="phep-tinh" class="phep-tinh" aria-label="Biểu thức đang nhập"></div>
+        <div id="ket-qua" class="ket-qua" aria-label="Kết quả">0</div>
+      </section>
+
+      <section class="ban-phim" aria-label="Bàn phím máy tính">
+        <!-- Hàng 1 -->
+        <button type="button" id="btn-clear" class="nut nut-xoa" data-action="clear" aria-label="Xóa sạch màn hình">C</button>
+        <button type="button" id="btn-paren" class="nut nut-phep-tinh" data-action="paren" aria-label="Dấu ngoặc đơn">( )</button>
+        <button type="button" id="btn-percent" class="nut nut-phep-tinh" data-action="operator" data-value="%" aria-label="Phần trăm hoặc chia lấy dư">%</button>
+        <button type="button" id="btn-divide" class="nut nut-phep-tinh" data-action="operator" data-value="÷" aria-label="Chia">÷</button>
+
+        <!-- Hàng 2 -->
+        <button type="button" id="btn-7" class="nut nut-so" data-action="digit" data-value="7">7</button>
+        <button type="button" id="btn-8" class="nut nut-so" data-action="digit" data-value="8">8</button>
+        <button type="button" id="btn-9" class="nut nut-so" data-action="digit" data-value="9">9</button>
+        <button type="button" id="btn-multiply" class="nut nut-phep-tinh" data-action="operator" data-value="×" aria-label="Nhân">×</button>
+
+        <!-- Hàng 3 -->
+        <button type="button" id="btn-4" class="nut nut-so" data-action="digit" data-value="4">4</button>
+        <button type="button" id="btn-5" class="nut nut-so" data-action="digit" data-value="5">5</button>
+        <button type="button" id="btn-6" class="nut nut-so" data-action="digit" data-value="6">6</button>
+        <button type="button" id="btn-subtract" class="nut nut-phep-tinh" data-action="operator" data-value="−" aria-label="Trừ">−</button>
+
+        <!-- Hàng 4 -->
+        <button type="button" id="btn-1" class="nut nut-so" data-action="digit" data-value="1">1</button>
+        <button type="button" id="btn-2" class="nut nut-so" data-action="digit" data-value="2">2</button>
+        <button type="button" id="btn-3" class="nut nut-so" data-action="digit" data-value="3">3</button>
+        <button type="button" id="btn-add" class="nut nut-phep-tinh" data-action="operator" data-value="+" aria-label="Cộng">+</button>
+
+        <!-- Hàng 5 -->
+        <button type="button" id="btn-0" class="nut nut-so nut-khong" data-action="digit" data-value="0">0</button>
+        <button type="button" id="btn-decimal" class="nut nut-so" data-action="decimal" data-value="." aria-label="Dấu thập phân">.</button>
+        <button type="button" id="btn-equals" class="nut nut-bang" data-action="equals" aria-label="Tính kết quả">=</button>
+      </section>
+    </div>
+
+    <p class="goi-y-phim">Hỗ trợ bàn phím: <code>0–9</code>, <code>+ - * / % ( )</code>, <code>Enter</code>, <code>Backspace</code>, <code>Esc</code></p>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
