@@ -1,0 +1,164 @@
+/* ===== Thiết lập chung & Biến màu đặc tả ===== */
+:root {
+  --nen-trang: #fff7ed;
+  --nen-the: #ffffff;
+  --vien-the: #fed7aa;
+  --cam-chu-dao: #c2410c;
+  --cam-dam-hover: #9a3412;
+  --chu-chinh: #1f2937;
+  --chu-phu: #6b7280;
+  --vien-input: #d1d5db;
+  --mau-loi: #dc2626;
+  --nen-loi: #fef2f2;
+  --mau-ok: #16a34a;
+  --nen-ok-tb: #f0fdf4;
+  --vien-ok-tb: #bbf7d0;
+  --font-chinh: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-chinh);
+  background-color: var(--nen-trang);
+  color: var(--chu-chinh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.khung-trang {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== Khung biểu mẫu (<form class="the-dk">) ===== */
+.the-dk {
+  width: 560px;
+  max-width: 100%;
+  background-color: var(--nen-the);
+  border: 1px solid var(--vien-the);
+  border-radius: 12px;
+  padding: 28px 28px 26px;
+  box-shadow: 0 12px 30px rgba(194, 65, 12, 0.08);
+}
+
+/* ===== Tiêu đề biểu mẫu ===== */
+.dau-bieu-mau { margin-bottom: 20px; }
+
+.dau-bieu-mau h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cam-chu-dao);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.mo-ta-phu {
+  font-size: 13.5px;
+  color: var(--chu-phu);
+  line-height: 1.45;
+}
+
+/* ===== Nhóm trường nhập liệu ===== */
+.nhom-truong { margin-bottom: 14px; }
+
+.nhom-truong label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.nhom-truong input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: var(--chu-chinh);
+  background-color: #ffffff;
+  border: 1.5px solid var(--vien-input);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nhom-truong input::placeholder { color: #9ca3af; }
+
+.nhom-truong input:focus {
+  border-color: var(--cam-chu-dao);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
+}
+
+/* Ô nhập trạng thái lỗi (input.loi) */
+.nhom-truong input.loi {
+  border: 2px solid var(--mau-loi);
+  background-color: var(--nen-loi);
+}
+
+.nhom-truong input.loi:focus { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14); }
+
+/* Ô nhập trạng thái đúng (input.ok) */
+.nhom-truong input.ok {
+  border: 2px solid var(--mau-ok);
+  background-color: #ffffff;
+}
+
+.nhom-truong input.ok:focus { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14); }
+
+/* Dòng thông báo dưới từng ô (.tb, .tb.loi, .tb.ok) */
+.tb {
+  min-height: 19px;
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.tb.loi { color: var(--mau-loi); }
+.tb.ok { color: var(--mau-ok); }
+
+/* ===== Nút Đăng ký (<button type="submit">) ===== */
+.the-dk button[type="submit"] {
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  background-color: var(--cam-chu-dao);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+.the-dk button[type="submit"]:hover { background-color: var(--cam-dam-hover); }
+.the-dk button[type="submit"]:active { transform: translateY(1px); }
+
+/* ===== Thông báo gửi thành công ===== */
+.thong-bao-chung {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background-color: var(--nen-ok-tb);
+  border: 1px solid var(--vien-ok-tb);
+  color: #15803d;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .the-dk { padding: 22px 18px; }
+}

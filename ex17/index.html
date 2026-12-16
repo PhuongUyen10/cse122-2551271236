@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biểu mẫu Đăng ký tài khoản với kiểm tra dữ liệu đầu vào bằng JavaScript (Client-side Form Validation).">
+  <title>Bài 17: Kiểm tra dữ liệu biểu mẫu bằng JavaScript (Form Validation)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="khung-trang">
+    <form id="form-dang-ky" class="the-dk" novalidate autocomplete="off">
+      <header class="dau-bieu-mau">
+        <h1>Đăng ký tài khoản</h1>
+        <p class="mo-ta-phu">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+      </header>
+
+      <div class="nhom-truong">
+        <label for="ho-ten">Họ và tên</label>
+        <input type="text" id="ho-ten" name="hoTen" placeholder="Nguyễn Văn An" aria-describedby="tb-ho-ten">
+        <div id="tb-ho-ten" class="tb" aria-live="polite"></div>
+      </div>
+
+      <div class="nhom-truong">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="an.nv@tlu.edu.vn" aria-describedby="tb-email">
+        <div id="tb-email" class="tb" aria-live="polite"></div>
+      </div>
+
+      <div class="nhom-truong">
+        <label for="mat-khau">Mật khẩu</label>
+        <input type="password" id="mat-khau" name="matKhau" placeholder="Tối thiểu 6 ký tự" aria-describedby="tb-mat-khau">
+        <div id="tb-mat-khau" class="tb" aria-live="polite"></div>
+      </div>
+
+      <div class="nhom-truong">
+        <label for="xac-nhan">Xác nhận mật khẩu</label>
+        <input type="password" id="xac-nhan" name="xacNhanMatKhau" placeholder="Nhập lại mật khẩu ở trên" aria-describedby="tb-xac-nhan">
+        <div id="tb-xac-nhan" class="tb" aria-live="polite"></div>
+      </div>
+
+      <button type="submit" id="nut-dang-ky">Đăng ký</button>
+
+      <div id="thong-bao-chung" class="thong-bao-chung" role="status" aria-live="polite" hidden></div>
+    </form>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
