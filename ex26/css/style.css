@@ -1,0 +1,30 @@
+:root {
+  --club-card-max-width: 720px;
+  --club-card-transition: 0.2s ease;
+}
+
+.club-card {
+  max-width: var(--club-card-max-width);
+  transition: box-shadow var(--club-card-transition);
+}
+
+.club-card .form-control {
+  transition: border-color var(--club-card-transition), box-shadow var(--club-card-transition);
+}
+
+@media (max-width: 575.98px) {
+  .club-card .card-body {
+    padding: 1.25rem;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  .form-actions button {
+    width: 100%;
+    margin-inline-end: 0 !important;
+  }
+}
