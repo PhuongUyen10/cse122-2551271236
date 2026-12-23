@@ -1,0 +1,79 @@
+:root {
+  --sidebar-width: 230px;
+  --progress-height: 6px;
+  --surface-dark-bg: #12161c;
+  --surface-dark-card: #1b222c;
+  --surface-dark-border: #2c3645;
+  --surface-dark-text: #f1f5f9;
+  --surface-dark-muted: #94a3b8;
+  --transition-base: 0.2s ease;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+}
+
+.sidebar .nav-link {
+  transition: background-color var(--transition-base), opacity var(--transition-base);
+}
+
+.sidebar .nav-link:not(.active):hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 0.375rem;
+}
+
+.progress {
+  --bs-progress-height: var(--progress-height);
+  height: var(--progress-height);
+}
+
+.dashboard-header,
+.chapter-row {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card {
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sidebar .nav-link {
+    width: auto;
+  }
+
+  main.p-7 {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.bg-1 {
+    background-color: var(--surface-dark-bg);
+    color: var(--surface-dark-text);
+  }
+
+  .card,
+  .card-header.bg-white,
+  .list-group-item {
+    background-color: var(--surface-dark-card);
+    border-color: var(--surface-dark-border);
+    color: var(--surface-dark-text);
+  }
+
+  .fg-3 {
+    color: var(--surface-dark-muted);
+  }
+}
