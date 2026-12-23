@@ -124,6 +124,59 @@
     </section>
   </main>
 
+  <!-- 3. Hộp thoại chi tiết (Bootstrap 6 Dialog) -->
+  <dialog class="dialog" id="md" aria-labelledby="mdTitle">
+    <div class="dialog-header">
+      <h5 class="dialog-title" id="mdTitle">Thông tin địa danh</h5>
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="dialog"
+        aria-label="Đóng"
+      ></button>
+    </div>
+    <div class="dialog-body" id="mdBody"></div>
+    <div class="dialog-footer">
+      <button
+        type="button"
+        class="btn-solid theme-secondary"
+        data-bs-dismiss="dialog"
+      >
+        Đóng
+      </button>
+    </div>
+  </dialog>
+
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    function extractDestinationData(trigger) {
+      return {
+        title: trigger?.dataset?.title ?? "Thông tin địa danh",
+        info: trigger?.dataset?.info ?? "Chưa có thông tin chi tiết."
+      };
+    }
+
+    function renderDialogContent(titleEl, bodyEl, data) {
+      titleEl.textContent = data.title;
+      bodyEl.textContent = data.info;
+    }
+
+    function initDestinationDialog() {
+      const dialogEl = document.getElementById("md");
+      const titleEl = document.getElementById("mdTitle");
+      const bodyEl = document.getElementById("mdBody");
+
+      if (!dialogEl || !titleEl || !bodyEl) {
+        return;
+      }
+
+      dialogEl.addEventListener("show.bs.dialog", (event) => {
+        const destination = extractDestinationData(event.relatedTarget);
+        renderDialogContent(titleEl, bodyEl, destination);
+      });
+    }
+
+    initDestinationDialog();
+  </script>
 </body>
 </html>
