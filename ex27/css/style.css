@@ -1,0 +1,65 @@
+:root {
+  --card-img-height: 175px;
+  --card-hover-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.12);
+  --surface-dark-bg: #12161c;
+  --surface-dark-card: #1b222c;
+  --surface-dark-border: #2c3645;
+  --surface-dark-text: #f1f5f9;
+  --surface-dark-muted: #94a3b8;
+  --transition-base: 0.2s ease;
+}
+
+.card-img-top {
+  width: 100%;
+  height: var(--card-img-height);
+  object-fit: cover;
+}
+
+.card {
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.dialog-header,
+.dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 575.98px) {
+  .card-img-top {
+    height: 160px;
+  }
+
+  .dialog-footer {
+    justify-content: stretch;
+  }
+
+  .dialog-footer button {
+    width: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.bg-1 {
+    background-color: var(--surface-dark-bg);
+    color: var(--surface-dark-text);
+  }
+
+  .card,
+  .accordion-item,
+  dialog.dialog {
+    background-color: var(--surface-dark-card);
+    border-color: var(--surface-dark-border);
+    color: var(--surface-dark-text);
+  }
+
+  .card-text.fg-3 {
+    color: var(--surface-dark-muted);
+  }
+}
