@@ -74,10 +74,107 @@
             </tbody>
           </table>
         </div>
+
+        <!-- 3. Thanh phân trang -->
+        <nav aria-label="Phân trang bảng kết quả học tập" class="mt-5">
+          <ul class="pagination justify-content-center mb-0" id="studentPagination">
+            <li class="page-item disabled">
+              <a class="page-link" href="#bang-ket-qua" data-page="prev" tabindex="-1" aria-disabled="true">Trước</a>
+            </li>
+            <li class="page-item active">
+              <a class="page-link" href="#bang-ket-qua" data-page="1" aria-current="page">1</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="#bang-ket-qua" data-page="2">2</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="#bang-ket-qua" data-page="3">3</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="#bang-ket-qua" data-page="next">Sau</a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </section>
   </main>
 
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    const TOTAL_PAGES = 3;
+
+    function resolveTargetPage(action, currentPage) {
+      if (action === "prev") {
+        return Math.max(1, currentPage - 1);
+      }
+      if (action === "next") {
+        return Math.min(TOTAL_PAGES, currentPage + 1);
+      }
+      const parsed = Number.parseInt(action, 10);
+      return Number.isNaN(parsed) ? currentPage : Math.min(TOTAL_PAGES, Math.max(1, parsed));
+    }
+
+    function setDisabledState(itemEl, linkEl, isDisabled) {
+      itemEl.classList.toggle("disabled", isDisabled);
+      if (isDisabled) {
+        linkEl.setAttribute("aria-disabled", "true");
+        linkEl.setAttribute("tabindex", "-1");
+      } else {
+        linkEl.removeAttribute("aria-disabled");
+        linkEl.removeAttribute("tabindex");
+      }
+    }
+
+    function updatePaginationUI(paginationEl, activePage) {
+      const items = paginationEl.querySelectorAll(".page-item");
+
+      items.forEach((item) => {
+        const link = item.querySelector(".page-link");
+        if (!link) return;
+
+        const pageKey = link.dataset.page;
+        if (pageKey === "prev") {
+          setDisabledState(item, link, activePage <= 1);
+          return;
+        }
+        if (pageKey === "next") {
+          setDisabledState(item, link, activePage >= TOTAL_PAGES);
+          return;
+        }
+
+        const isCurrent = Number.parseInt(pageKey, 10) === activePage;
+        item.classList.toggle("active", isCurrent);
+        if (isCurrent) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function initPagination() {
+      const paginationEl = document.getElementById("studentPagination");
+      if (!paginationEl) return;
+
+      let currentPage = 1;
+
+      paginationEl.addEventListener("click", (event) => {
+        const link = event.target.closest(".page-link");
+        if (!link) return;
+
+        event.preventDefault();
+        const parentItem = link.closest(".page-item");
+        if (parentItem?.classList.contains("disabled")) return;
+
+        const nextPage = resolveTargetPage(link.dataset.page, currentPage);
+        if (nextPage === currentPage) return;
+
+        currentPage = nextPage;
+        updatePaginationUI(paginationEl, currentPage);
+      });
+    }
+
+    initPagination();
+  </script>
 </body>
 </html>
