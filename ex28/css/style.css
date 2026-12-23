@@ -1,0 +1,67 @@
+:root {
+  --container-max-width: 900px;
+  --carousel-img-height: 360px;
+  --carousel-img-height-sm: 240px;
+  --surface-dark-bg: #12161c;
+  --surface-dark-panel: #1b222c;
+  --surface-dark-border: #2c3645;
+  --surface-dark-text: #f1f5f9;
+  --transition-base: 0.2s ease;
+}
+
+.container {
+  max-width: var(--container-max-width);
+}
+
+.carousel-item img {
+  height: var(--carousel-img-height);
+  object-fit: cover;
+}
+
+.carousel-caption-box {
+  width: max-content;
+  max-width: calc(100% - 2rem);
+}
+
+.nav-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.tab-content {
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+@media (max-width: 575.98px) {
+  .carousel-item img {
+    height: var(--carousel-img-height-sm);
+  }
+
+  .carousel-caption-box {
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+  }
+
+  .carousel-caption-box h5 {
+    font-size: 1rem;
+  }
+
+  .carousel-caption-box p {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.bg-1 {
+    background-color: var(--surface-dark-bg);
+    color: var(--surface-dark-text);
+  }
+
+  .tab-content.bg-body {
+    background-color: var(--surface-dark-panel);
+    border-color: var(--surface-dark-border);
+    color: var(--surface-dark-text);
+  }
+}
